@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">World Clock Widget</string>
+    <string name="widget_label">World Clock Widget</string>
+    <string name="widget_description">Paris, Bras\u00edlia, New York and your next alarm on one line</string>
+
+    <string name="label_paris">Paris</string>
+    <string name="label_brasilia">Bras\u00edlia</string>
+    <string name="label_new_york">New York</string>
+    <string name="label_alarm">Alarm</string>
+
+    <string name="time_placeholder">00:00</string>
+    <string name="time_no_alarm">--:--</string>
+</resources>
