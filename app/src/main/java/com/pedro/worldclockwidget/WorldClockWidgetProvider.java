@@ -16,7 +16,6 @@ import android.util.TypedValue;
 import android.widget.RemoteViews;
 
 import java.text.SimpleDateFormat;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -26,17 +25,19 @@ import java.util.TimeZone;
  * Home-screen widget showing, on a single horizontal line, four segments.
  * Each segment is a small white label above a larger white 24-hour time:
  *
- *     Paris        Brasilia        New York        Alarm
- *     14:32          09:32           08:32         07:00
+ *     Paris        Brasilia        New York        (alarm symbol)
+ *     14:32          09:32           08:32            07:00
  *
  * - Fully transparent background, white text only.
+ * - The label row is a fixed 16dp tall on every segment, so the city names
+ *   and the alarm symbol are vertically aligned.
+ * - The alarm segment shows a white alarm-clock symbol. When the next alarm
+ *   is tomorrow or later, the abbreviated weekday is shown next to the
+ *   symbol; when the alarm is today or no alarm is set, only the symbol.
+ * - The time under the symbol is "--:--" when no alarm is set.
  * - Times for Europe/Paris, America/Sao_Paulo (Brasilia time) and
  *   America/New_York, computed from the system IANA timezone data (the same
  *   data the native Clock app uses), so daylight-saving transitions match.
- * - The fourth segment is the next alarm scheduled by the native Clock app,
- *   read live from AlarmManager.getNextAlarmClock(). "--:--" is shown when no
- *   alarm is set. If the next alarm is not today, an abbreviated weekday is
- *   shown in front of the time (e.g. "Mon 07:00").
  * - Tapping the widget opens the native Clock app (alarms screen).
  * - The line refreshes every minute via a lightweight non-wakeup alarm, and
  *   immediately after boot, timezone/time changes, alarm changes and app
@@ -117,6 +118,7 @@ public class WorldClockWidgetProvider extends AppWidgetProvider {
             texts[i] = zoneTime(ZONE_IDS[i], now);
         }
         texts[texts.length - 1] = nextAlarmText(context);
+        String alarmWeekday = alarmWeekdayText(context);
 
         for (int id : ids) {
             RemoteViews views = new RemoteViews(context.getPackageName(),
@@ -124,6 +126,7 @@ public class WorldClockWidgetProvider extends AppWidgetProvider {
             for (int i = 0; i < TIME_VIEW_IDS.length; i++) {
                 views.setTextViewText(TIME_VIEW_IDS[i], texts[i]);
             }
+            views.setTextViewText(R.id.label_alarm_weekday, alarmWeekday);
 
             // On Android 8.0+ the layout's auto-size feature fits each time to
             // its segment. Older versions get an explicit size estimated from
@@ -132,8 +135,8 @@ public class WorldClockWidgetProvider extends AppWidgetProvider {
                 Bundle opts = manager.getAppWidgetOptions(id);
                 float minW = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250);
                 float minH = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 48);
-                float sp = Math.max(10f, Math.min(30f,
-                        Math.min(minW / 12f, minH * 0.45f)));
+                float sp = Math.max(12f, Math.min(40f,
+                        Math.min(minW / 11f, minH * 0.5f)));
                 for (int viewId : TIME_VIEW_IDS) {
                     views.setTextViewTextSize(viewId,
                             TypedValue.COMPLEX_UNIT_SP, sp);
@@ -156,9 +159,9 @@ public class WorldClockWidgetProvider extends AppWidgetProvider {
     }
 
     /**
-     * Next alarm scheduled by the native Clock app, from the system alarm
-     * clock (AlarmManager.getNextAlarmClock()). Returns "--:--" when no alarm
-     * is set, and prefixes an abbreviated weekday when the alarm is not today.
+     * Next alarm time scheduled by the native Clock app, from the system
+     * alarm clock (AlarmManager.getNextAlarmClock()). Returns "--:--" when no
+     * alarm is set.
      */
     private static String nextAlarmText(Context context) {
         AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
@@ -166,21 +169,31 @@ public class WorldClockWidgetProvider extends AppWidgetProvider {
         if (info == null) {
             return "--:--";
         }
-        long trigger = info.getTriggerTime();
-        String time = new SimpleDateFormat("HH:mm", Locale.getDefault())
-                .format(new Date(trigger));
+        return new SimpleDateFormat("HH:mm", Locale.getDefault())
+                .format(new Date(info.getTriggerTime()));
+    }
 
-        Calendar today = Calendar.getInstance();
-        Calendar then = Calendar.getInstance();
-        then.setTimeInMillis(trigger);
-        boolean sameDay = today.get(Calendar.YEAR) == then.get(Calendar.YEAR)
-                && today.get(Calendar.DAY_OF_YEAR) == then.get(Calendar.DAY_OF_YEAR);
-        if (sameDay) {
-            return time;
+    /**
+     * Weekday label for the alarm segment: empty when no alarm is set or the
+     * alarm is today; abbreviated weekday ("Mon") when the alarm is tomorrow
+     * or later.
+     */
+    private static String alarmWeekdayText(Context context) {
+        AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        AlarmManager.AlarmClockInfo info = am == null ? null : am.getNextAlarmClock();
+        if (info == null) {
+            return "";
         }
-        String day = new SimpleDateFormat("EEE", Locale.getDefault())
-                .format(new Date(trigger));
-        return day + " " + time;
+        java.util.Calendar today = java.util.Calendar.getInstance();
+        java.util.Calendar then = java.util.Calendar.getInstance();
+        then.setTimeInMillis(info.getTriggerTime());
+        boolean sameDay = today.get(java.util.Calendar.YEAR) == then.get(java.util.Calendar.YEAR)
+                && today.get(java.util.Calendar.DAY_OF_YEAR) == then.get(java.util.Calendar.DAY_OF_YEAR);
+        if (sameDay) {
+            return "";
+        }
+        return new SimpleDateFormat("EEE", Locale.getDefault())
+                .format(new Date(info.getTriggerTime()));
     }
 
     /**

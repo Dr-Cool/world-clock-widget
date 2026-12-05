@@ -7,6 +7,7 @@
     <string name="label_paris">Paris</string>
     <string name="label_brasilia">Bras\u00edlia</string>
     <string name="label_new_york">New York</string>
+    <!-- Used as the alarm icon content description for accessibility. -->
     <string name="label_alarm">Alarm</string>
 
     <string name="time_placeholder">00:00</string>

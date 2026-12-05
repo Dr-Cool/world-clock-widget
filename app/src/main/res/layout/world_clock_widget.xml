@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   One horizontal line, four equal segments. Each segment shows a small white
-  city name above a larger white 24-hour time. Fully transparent background.
+  label (city name, or a white alarm-clock symbol) in a fixed 16dp row above a
+  larger white 24-hour time. Fully transparent background.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
@@ -23,7 +24,8 @@
         <TextView
             android:id="@+id/label_paris"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="16dp"
+            android:gravity="center_vertical"
             android:maxLines="1"
             android:textColor="#FFFFFFFF"
             android:textSize="10sp"
@@ -41,15 +43,15 @@
             android:gravity="center"
             android:maxLines="1"
             android:textColor="#FFFFFFFF"
-            android:textSize="20sp"
+            android:textSize="26sp"
             android:fontFamily="sans-serif"
             android:shadowColor="#99000000"
             android:shadowDx="1"
             android:shadowDy="1"
             android:shadowRadius="2"
             android:autoSizeTextType="uniform"
-            android:autoSizeMinTextSize="10sp"
-            android:autoSizeMaxTextSize="30sp"
+            android:autoSizeMinTextSize="12sp"
+            android:autoSizeMaxTextSize="40sp"
             android:autoSizeStepGranularity="1sp"
             android:text="@string/time_placeholder" />
     </LinearLayout>
@@ -65,7 +67,8 @@
         <TextView
             android:id="@+id/label_brasilia"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="16dp"
+            android:gravity="center_vertical"
             android:maxLines="1"
             android:textColor="#FFFFFFFF"
             android:textSize="10sp"
@@ -83,15 +86,15 @@
             android:gravity="center"
             android:maxLines="1"
             android:textColor="#FFFFFFFF"
-            android:textSize="20sp"
+            android:textSize="26sp"
             android:fontFamily="sans-serif"
             android:shadowColor="#99000000"
             android:shadowDx="1"
             android:shadowDy="1"
             android:shadowRadius="2"
             android:autoSizeTextType="uniform"
-            android:autoSizeMinTextSize="10sp"
-            android:autoSizeMaxTextSize="30sp"
+            android:autoSizeMinTextSize="12sp"
+            android:autoSizeMaxTextSize="40sp"
             android:autoSizeStepGranularity="1sp"
             android:text="@string/time_placeholder" />
     </LinearLayout>
@@ -107,7 +110,8 @@
         <TextView
             android:id="@+id/label_new_york"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="16dp"
+            android:gravity="center_vertical"
             android:maxLines="1"
             android:textColor="#FFFFFFFF"
             android:textSize="10sp"
@@ -125,20 +129,21 @@
             android:gravity="center"
             android:maxLines="1"
             android:textColor="#FFFFFFFF"
-            android:textSize="20sp"
+            android:textSize="26sp"
             android:fontFamily="sans-serif"
             android:shadowColor="#99000000"
             android:shadowDx="1"
             android:shadowDy="1"
             android:shadowRadius="2"
             android:autoSizeTextType="uniform"
-            android:autoSizeMinTextSize="10sp"
-            android:autoSizeMaxTextSize="30sp"
+            android:autoSizeMinTextSize="12sp"
+            android:autoSizeMaxTextSize="40sp"
             android:autoSizeStepGranularity="1sp"
             android:text="@string/time_placeholder" />
     </LinearLayout>
 
-    <!-- Next alarm -->
+    <!-- Next alarm: white alarm-clock symbol, weekday beside it when the
+         alarm is tomorrow or later (the text is set at runtime). -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -146,19 +151,35 @@
         android:orientation="vertical"
         android:gravity="center">
 
-        <TextView
-            android:id="@+id/label_alarm"
+        <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:maxLines="1"
-            android:textColor="#FFFFFFFF"
-            android:textSize="10sp"
-            android:fontFamily="sans-serif-light"
-            android:shadowColor="#99000000"
-            android:shadowDx="1"
-            android:shadowDy="1"
-            android:shadowRadius="2"
-            android:text="@string/label_alarm" />
+            android:layout_height="16dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_alarm"
+                android:contentDescription="@string/label_alarm" />
+
+            <TextView
+                android:id="@+id/label_alarm_weekday"
+                android:layout_width="wrap_content"
+                android:layout_height="16dp"
+                android:gravity="center_vertical"
+                android:maxLines="1"
+                android:textColor="#FFFFFFFF"
+                android:textSize="10sp"
+                android:fontFamily="sans-serif-light"
+                android:shadowColor="#99000000"
+                android:shadowDx="1"
+                android:shadowDy="1"
+                android:shadowRadius="2"
+                android:text="" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/time_alarm"
@@ -167,15 +188,15 @@
             android:gravity="center"
             android:maxLines="1"
             android:textColor="#FFFFFFFF"
-            android:textSize="20sp"
+            android:textSize="26sp"
             android:fontFamily="sans-serif"
             android:shadowColor="#99000000"
             android:shadowDx="1"
             android:shadowDy="1"
             android:shadowRadius="2"
             android:autoSizeTextType="uniform"
-            android:autoSizeMinTextSize="10sp"
-            android:autoSizeMaxTextSize="30sp"
+            android:autoSizeMinTextSize="12sp"
+            android:autoSizeMaxTextSize="40sp"
             android:autoSizeStepGranularity="1sp"
             android:text="@string/time_no_alarm" />
     </LinearLayout>
