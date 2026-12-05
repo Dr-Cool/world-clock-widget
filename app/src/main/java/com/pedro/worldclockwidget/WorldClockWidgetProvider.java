@@ -39,7 +39,9 @@ import java.util.TimeZone;
  *   America/New_York, computed from the system IANA timezone data (the same
  *   data the native Clock app uses), so daylight-saving transitions match.
  * - Tapping the widget opens the native Clock app (alarms screen).
- * - The line refreshes every minute via a lightweight non-wakeup alarm, and
+ * - The line refreshes every minute via a minute-tick alarm, delivered
+ *   exactly on the minute whenever the system allows exact alarms (Android
+ *   12+ requires the user to allow "Alarms & reminders" for the app), and
  *   immediately after boot, timezone/time changes, alarm changes and app
  *   updates.
  */
@@ -225,9 +227,14 @@ public class WorldClockWidgetProvider extends AppWidgetProvider {
     // ------------------------------------------------------------------ //
 
     /**
-     * Schedules a lightweight non-wakeup alarm a moment after the next minute
-     * boundary. Non-wakeup (RTC) keeps it battery friendly: while the screen
-     * is off the device sleeps and the update simply happens when it wakes.
+     * Schedules the minute tick 100 ms after the next minute boundary.
+     * An exact alarm is used whenever the system allows it (on Android 12+
+     * the user must grant "Alarms & reminders" for the app), so the widget
+     * changes its minute within a fraction of a second of the clock app.
+     * Without that grant the system batches inexact alarms and the tick can
+     * arrive several seconds late. Non-wakeup (RTC) keeps it battery
+     * friendly: while the screen is off the device sleeps and the update
+     * simply happens when it wakes.
      */
     private static void scheduleNextMinute(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
@@ -241,8 +248,19 @@ public class WorldClockWidgetProvider extends AppWidgetProvider {
             return;
         }
         long now = System.currentTimeMillis();
-        long next = (now / MINUTE_MS + 1) * MINUTE_MS + 500L;
-        am.set(AlarmManager.RTC, next, tickPendingIntent(context));
+        long next = (now / MINUTE_MS + 1) * MINUTE_MS + 100L;
+        PendingIntent pi = tickPendingIntent(context);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            boolean canExact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S
+                    || am.canScheduleExactAlarms();
+            if (canExact) {
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC, next, pi);
+            } else {
+                am.set(AlarmManager.RTC, next, pi);
+            }
+        } else {
+            am.set(AlarmManager.RTC, next, pi);
+        }
     }
 
     private static void cancelTicks(Context context) {

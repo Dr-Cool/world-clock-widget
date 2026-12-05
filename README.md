@@ -26,12 +26,24 @@ time, on a **fully transparent background**:
   If no alarm is set, it shows **"--:--"** (dashes instead of numbers).
 - **Tapping the widget opens the native Clock app** (alarm list), via the
   standard `ACTION_SHOW_ALARMS` intent.
-- Refreshes every minute, and immediately after boot, timezone/time changes,
+
+## Minute refresh and timing accuracy
+
+The widget updates once per minute, scheduled 100 ms after the minute boundary
+with an **exact alarm** whenever the system allows it, so the minute changes
+within a fraction of a second of the system clock.
+
+- On **Android 12 or newer**, exact alarms need one manual grant, because the
+  app is sideloaded: open **Settings → Apps → World Clock Widget → Alarms &
+  reminders** (on some devices: App info → Additional permissions / Battery →
+  **Allow alarms & reminders**) and enable it. Until you do, the system batches
+  the tick and the widget can lag up to ~10 seconds behind the clock.
+- On **Android 11 or older**, exact alarms work out of the box, no setting
+  needed.
+- The tick is a **non-wakeup** alarm: while the screen is off the device sleeps
+  right through it and the widget refreshes when the screen wakes.
+- The widget also refreshes immediately after boot, timezone/time changes,
   alarm changes and app updates.
-- Text auto-scales to fit the widget size (resize it horizontally/vertically;
-  4×1 cells by default).
-- No ads, no internet, no special permissions beyond opening the clock and
-  receiving boot completion. Java only, no third-party dependencies.
 
 ## How the APK is produced
 
@@ -82,9 +94,6 @@ Long-press an empty area of the home screen → **Widgets** → **World Clock Wi
 - **Next alarm** comes from the system alarm clock, which is what the native
   Clock app sets, so it is always accurate regardless of which clock app you
   use.
-- The widget updates via a non-wakeup minute alarm (battery friendly): while
-  the screen is off the system sleeps and the widget refreshes as soon as the
-  device wakes.
 - The text has a subtle dark shadow so it stays readable on light wallpapers;
   remove the `android:shadow*` attributes in
   `app/src/main/res/layout/world_clock_widget.xml` for pure flat white.
