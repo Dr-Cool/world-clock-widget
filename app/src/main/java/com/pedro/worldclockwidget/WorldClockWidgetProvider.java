@@ -22,11 +22,13 @@ import java.util.Locale;
 import java.util.TimeZone;
 
 /**
- * Home-screen widget showing, on a single horizontal line, four segments.
- * Each segment is a small white label above a larger white 24-hour time:
+ * Home-screen widget showing four segments on a single horizontal line, plus
+ * a UK-style weekday-and-date line at the bottom. Each segment is a small
+ * white label above a larger white 24-hour time:
  *
  *     Paris        Brasilia        New York        (alarm symbol)
  *     14:32          09:32           08:32            07:00
+ *              Wednesday, 7 December 2026
  *
  * - Fully transparent background, white text only.
  * - The label row is a fixed 16dp tall on every segment, so the city names
@@ -35,6 +37,9 @@ import java.util.TimeZone;
  *   is tomorrow or later, the abbreviated weekday is shown next to the
  *   symbol; when the alarm is today or no alarm is set, only the symbol.
  * - The time under the symbol is "--:--" when no alarm is set.
+ * - The bottom line shows the weekday and date in UK style
+ *   ("Wednesday, 7 December 2026") in the same font and size as the city
+ *   names.
  * - Times for Europe/Paris, America/Sao_Paulo (Brasilia time) and
  *   America/New_York, computed from the system IANA timezone data (the same
  *   data the native Clock app uses), so daylight-saving transitions match.
@@ -121,6 +126,8 @@ public class WorldClockWidgetProvider extends AppWidgetProvider {
         }
         texts[texts.length - 1] = nextAlarmText(context);
         String alarmWeekday = alarmWeekdayText(context);
+        String dateLine = new SimpleDateFormat("EEEE, d MMMM yyyy", Locale.UK)
+                .format(now);
 
         for (int id : ids) {
             RemoteViews views = new RemoteViews(context.getPackageName(),
@@ -129,6 +136,7 @@ public class WorldClockWidgetProvider extends AppWidgetProvider {
                 views.setTextViewText(TIME_VIEW_IDS[i], texts[i]);
             }
             views.setTextViewText(R.id.label_alarm_weekday, alarmWeekday);
+            views.setTextViewText(R.id.date_line, dateLine);
 
             // On Android 8.0+ the layout's auto-size feature fits each time to
             // its segment. Older versions get an explicit size estimated from
@@ -136,9 +144,9 @@ public class WorldClockWidgetProvider extends AppWidgetProvider {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
                 Bundle opts = manager.getAppWidgetOptions(id);
                 float minW = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250);
-                float minH = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 48);
+                float minH = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 64);
                 float sp = Math.max(12f, Math.min(40f,
-                        Math.min(minW / 11f, minH * 0.5f)));
+                        Math.min(minW / 11f, minH * 0.45f)));
                 for (int viewId : TIME_VIEW_IDS) {
                     views.setTextViewTextSize(viewId,
                             TypedValue.COMPLEX_UNIT_SP, sp);

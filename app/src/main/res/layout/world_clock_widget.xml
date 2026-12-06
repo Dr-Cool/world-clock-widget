@@ -2,171 +2,35 @@
 <!--
   One horizontal line, four equal segments. Each segment shows a small white
   label (city name, or a white alarm-clock symbol) in a fixed 16dp row above a
-  larger white 24-hour time. Fully transparent background.
+  larger white 24-hour time. A UK-style weekday-and-date line runs along the
+  bottom, in the same font and size as the city names. Fully transparent
+  background.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="horizontal"
+    android:orientation="vertical"
     android:gravity="center_vertical"
     android:padding="2dp"
     android:background="@android:color/transparent">
 
-    <!-- Paris -->
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center">
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
 
-        <TextView
-            android:id="@+id/label_paris"
-            android:layout_width="wrap_content"
-            android:layout_height="16dp"
-            android:gravity="center_vertical"
-            android:maxLines="1"
-            android:textColor="#FFFFFFFF"
-            android:textSize="10sp"
-            android:fontFamily="sans-serif-light"
-            android:shadowColor="#99000000"
-            android:shadowDx="1"
-            android:shadowDy="1"
-            android:shadowRadius="2"
-            android:text="@string/label_paris" />
-
-        <TextView
-            android:id="@+id/time_paris"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:maxLines="1"
-            android:textColor="#FFFFFFFF"
-            android:textSize="26sp"
-            android:fontFamily="sans-serif"
-            android:shadowColor="#99000000"
-            android:shadowDx="1"
-            android:shadowDy="1"
-            android:shadowRadius="2"
-            android:autoSizeTextType="uniform"
-            android:autoSizeMinTextSize="12sp"
-            android:autoSizeMaxTextSize="40sp"
-            android:autoSizeStepGranularity="1sp"
-            android:text="@string/time_placeholder" />
-    </LinearLayout>
-
-    <!-- Brasília -->
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center">
-
-        <TextView
-            android:id="@+id/label_brasilia"
-            android:layout_width="wrap_content"
-            android:layout_height="16dp"
-            android:gravity="center_vertical"
-            android:maxLines="1"
-            android:textColor="#FFFFFFFF"
-            android:textSize="10sp"
-            android:fontFamily="sans-serif-light"
-            android:shadowColor="#99000000"
-            android:shadowDx="1"
-            android:shadowDy="1"
-            android:shadowRadius="2"
-            android:text="@string/label_brasilia" />
-
-        <TextView
-            android:id="@+id/time_brasilia"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:maxLines="1"
-            android:textColor="#FFFFFFFF"
-            android:textSize="26sp"
-            android:fontFamily="sans-serif"
-            android:shadowColor="#99000000"
-            android:shadowDx="1"
-            android:shadowDy="1"
-            android:shadowRadius="2"
-            android:autoSizeTextType="uniform"
-            android:autoSizeMinTextSize="12sp"
-            android:autoSizeMaxTextSize="40sp"
-            android:autoSizeStepGranularity="1sp"
-            android:text="@string/time_placeholder" />
-    </LinearLayout>
-
-    <!-- New York -->
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center">
-
-        <TextView
-            android:id="@+id/label_new_york"
-            android:layout_width="wrap_content"
-            android:layout_height="16dp"
-            android:gravity="center_vertical"
-            android:maxLines="1"
-            android:textColor="#FFFFFFFF"
-            android:textSize="10sp"
-            android:fontFamily="sans-serif-light"
-            android:shadowColor="#99000000"
-            android:shadowDx="1"
-            android:shadowDy="1"
-            android:shadowRadius="2"
-            android:text="@string/label_new_york" />
-
-        <TextView
-            android:id="@+id/time_new_york"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:maxLines="1"
-            android:textColor="#FFFFFFFF"
-            android:textSize="26sp"
-            android:fontFamily="sans-serif"
-            android:shadowColor="#99000000"
-            android:shadowDx="1"
-            android:shadowDy="1"
-            android:shadowRadius="2"
-            android:autoSizeTextType="uniform"
-            android:autoSizeMinTextSize="12sp"
-            android:autoSizeMaxTextSize="40sp"
-            android:autoSizeStepGranularity="1sp"
-            android:text="@string/time_placeholder" />
-    </LinearLayout>
-
-    <!-- Next alarm: white alarm-clock symbol, weekday beside it when the
-         alarm is tomorrow or later (the text is set at runtime). -->
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center">
-
+        <!-- Paris -->
         <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="16dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <ImageView
-                android:layout_width="14dp"
-                android:layout_height="14dp"
-                android:layout_marginEnd="8dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_alarm"
-                android:contentDescription="@string/label_alarm" />
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
 
             <TextView
-                android:id="@+id/label_alarm_weekday"
+                android:id="@+id/label_paris"
                 android:layout_width="wrap_content"
                 android:layout_height="16dp"
                 android:gravity="center_vertical"
@@ -178,26 +42,188 @@
                 android:shadowDx="1"
                 android:shadowDy="1"
                 android:shadowRadius="2"
-                android:text="" />
+                android:text="@string/label_paris" />
+
+            <TextView
+                android:id="@+id/time_paris"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:maxLines="1"
+                android:textColor="#FFFFFFFF"
+                android:textSize="26sp"
+                android:fontFamily="sans-serif"
+                android:shadowColor="#99000000"
+                android:shadowDx="1"
+                android:shadowDy="1"
+                android:shadowRadius="2"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="12sp"
+                android:autoSizeMaxTextSize="40sp"
+                android:autoSizeStepGranularity="1sp"
+                android:text="@string/time_placeholder" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/time_alarm"
-            android:layout_width="match_parent"
+        <!-- Brasília -->
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:maxLines="1"
-            android:textColor="#FFFFFFFF"
-            android:textSize="26sp"
-            android:fontFamily="sans-serif"
-            android:shadowColor="#99000000"
-            android:shadowDx="1"
-            android:shadowDy="1"
-            android:shadowRadius="2"
-            android:autoSizeTextType="uniform"
-            android:autoSizeMinTextSize="12sp"
-            android:autoSizeMaxTextSize="40sp"
-            android:autoSizeStepGranularity="1sp"
-            android:text="@string/time_no_alarm" />
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/label_brasilia"
+                android:layout_width="wrap_content"
+                android:layout_height="16dp"
+                android:gravity="center_vertical"
+                android:maxLines="1"
+                android:textColor="#FFFFFFFF"
+                android:textSize="10sp"
+                android:fontFamily="sans-serif-light"
+                android:shadowColor="#99000000"
+                android:shadowDx="1"
+                android:shadowDy="1"
+                android:shadowRadius="2"
+                android:text="@string/label_brasilia" />
+
+            <TextView
+                android:id="@+id/time_brasilia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:maxLines="1"
+                android:textColor="#FFFFFFFF"
+                android:textSize="26sp"
+                android:fontFamily="sans-serif"
+                android:shadowColor="#99000000"
+                android:shadowDx="1"
+                android:shadowDy="1"
+                android:shadowRadius="2"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="12sp"
+                android:autoSizeMaxTextSize="40sp"
+                android:autoSizeStepGranularity="1sp"
+                android:text="@string/time_placeholder" />
+        </LinearLayout>
+
+        <!-- New York -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/label_new_york"
+                android:layout_width="wrap_content"
+                android:layout_height="16dp"
+                android:gravity="center_vertical"
+                android:maxLines="1"
+                android:textColor="#FFFFFFFF"
+                android:textSize="10sp"
+                android:fontFamily="sans-serif-light"
+                android:shadowColor="#99000000"
+                android:shadowDx="1"
+                android:shadowDy="1"
+                android:shadowRadius="2"
+                android:text="@string/label_new_york" />
+
+            <TextView
+                android:id="@+id/time_new_york"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:maxLines="1"
+                android:textColor="#FFFFFFFF"
+                android:textSize="26sp"
+                android:fontFamily="sans-serif"
+                android:shadowColor="#99000000"
+                android:shadowDx="1"
+                android:shadowDy="1"
+                android:shadowRadius="2"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="12sp"
+                android:autoSizeMaxTextSize="40sp"
+                android:autoSizeStepGranularity="1sp"
+                android:text="@string/time_placeholder" />
+        </LinearLayout>
+
+        <!-- Next alarm: white alarm-clock symbol, weekday beside it when the
+             alarm is tomorrow or later (the text is set at runtime). -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="16dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginEnd="8dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_alarm"
+                    android:contentDescription="@string/label_alarm" />
+
+                <TextView
+                    android:id="@+id/label_alarm_weekday"
+                    android:layout_width="wrap_content"
+                    android:layout_height="16dp"
+                    android:gravity="center_vertical"
+                    android:maxLines="1"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="10sp"
+                    android:fontFamily="sans-serif-light"
+                    android:shadowColor="#99000000"
+                    android:shadowDx="1"
+                    android:shadowDy="1"
+                    android:shadowRadius="2"
+                    android:text="" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/time_alarm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:maxLines="1"
+                android:textColor="#FFFFFFFF"
+                android:textSize="26sp"
+                android:fontFamily="sans-serif"
+                android:shadowColor="#99000000"
+                android:shadowDx="1"
+                android:shadowDy="1"
+                android:shadowRadius="2"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="12sp"
+                android:autoSizeMaxTextSize="40sp"
+                android:autoSizeStepGranularity="1sp"
+                android:text="@string/time_no_alarm" />
+        </LinearLayout>
     </LinearLayout>
+
+    <!-- Weekday and date, UK style, same font and size as the city names. -->
+    <TextView
+        android:id="@+id/date_line"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginTop="2dp"
+        android:maxLines="1"
+        android:textColor="#FFFFFFFF"
+        android:textSize="10sp"
+        android:fontFamily="sans-serif-light"
+        android:shadowColor="#99000000"
+        android:shadowDx="1"
+        android:shadowDy="1"
+        android:shadowRadius="2"
+        android:text="@string/date_placeholder" />
 </LinearLayout>

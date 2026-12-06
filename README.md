@@ -1,17 +1,22 @@
 # World Clock Widget
 
 A minimal Android home-screen widget that shows, on a **single horizontal line**,
-four segments. Each segment is a small white label above a larger white 24-hour
-time, on a **fully transparent background**:
+four segments, plus a **UK-style weekday-and-date line at the bottom**. Each
+segment is a small white label above a larger white 24-hour time, on a **fully
+transparent background**:
 
 ```
   Paris         Brasília        New York        ⏰  Mon
   14:32           09:32           08:32         07:00
+            Wednesday, 7 December 2026
 ```
 
 - **White text over a fully transparent background** (no background, no frame).
 - The label row is a fixed 16dp tall on every segment, so the city names and
   the alarm symbol are **vertically aligned**.
+- The **bottom line** shows the weekday and date in UK style
+  ("Wednesday, 7 December 2026"), in the **same font and size as the city
+  names** (sans-serif-light, 10sp), centered under the whole line.
 - Times for **Europe/Paris**, **America/Sao_Paulo** (Brasília time) and
   **America/New_York**, always in **24-hour format**, computed from Android's
   built-in IANA timezone database, so daylight-saving switches always match
@@ -35,9 +40,9 @@ within a fraction of a second of the system clock.
 
 - On **Android 12 or newer**, exact alarms need one manual grant, because the
   app is sideloaded: open **Settings → Apps → World Clock Widget → Alarms &
-  reminders** (on some devices: App info → Additional permissions / Battery →
-  **Allow alarms & reminders**) and enable it. Until you do, the system batches
-  the tick and the widget can lag up to ~10 seconds behind the clock.
+  reminders** (on some devices: App info → Additional permissions) and enable
+  it. Until you do, the system batches the tick and the widget can lag up to
+  ~10 seconds behind the clock.
 - On **Android 11 or older**, exact alarms work out of the box, no setting
   needed.
 - The tick is a **non-wakeup** alarm: while the screen is off the device sleeps
@@ -94,6 +99,10 @@ Long-press an empty area of the home screen → **Widgets** → **World Clock Wi
 - **Next alarm** comes from the system alarm clock, which is what the native
   Clock app sets, so it is always accurate regardless of which clock app you
   use.
+- **Date line** is always in UK English ("Wednesday, 7 December 2026"),
+  independent of the device language, exactly as requested. To make it follow
+  the device language instead, change `Locale.UK` to `Locale.getDefault()`
+  in `WorldClockWidgetProvider.java`.
 - The text has a subtle dark shadow so it stays readable on light wallpapers;
   remove the `android:shadow*` attributes in
   `app/src/main/res/layout/world_clock_widget.xml` for pure flat white.
@@ -112,7 +121,7 @@ world-clock-widget/
         ├── java/com/pedro/worldclockwidget/
         │   └── WorldClockWidgetProvider.java   # all the logic
         └── res/
-            ├── layout/world_clock_widget.xml   # the one-line layout
+            ├── layout/world_clock_widget.xml   # the one-line layout + date line
             ├── drawable/ic_launcher.xml        # vector launcher icon
             ├── drawable/ic_alarm.xml           # white alarm symbol
             ├── xml/world_clock_widget_info.xml # widget metadata (4x1, resizable)
